@@ -162,21 +162,21 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px 16px 44px}
         <span class="ring-time-pill" id="ntime">15:22</span>
       </div>
     </div>
-    <div class="hero-dates" id="prayerSubNote">مواقيت أذان الجزائر الرسمي · الجلفة ودار الشيوخ</div>
+    <div class="hero-dates" id="prayerSubNote">مواقيت أذان الجزائر الرسمي</div>
     <div class="strip" id="stripTimes"></div>
   </div>
 
   <div class="card">
     <h3>🗺️ الموقع والبلدية</h3>
     <label for="wilaya" class="mut">اختر الولاية</label>
-    <select id="wilaya"><option value="">اختر الولاية</option></select>
+    <select id="wilaya"></select>
     <label for="commune" class="mut" style="display:block;margin-top:8px">اختر البلدية</label>
-    <select id="commune" disabled><option value="">اختر الولاية أولًا</option></select>
+    <select id="commune"></select>
     <div class="row">
       <button class="btn alt" id="geo" type="button">📍 موقعي الحالي</button>
       <button class="btn" id="homeBtn" type="button">🏠 دار الشيوخ (الجلفة)</button>
     </div>
-    <p id="locstatus" class="mut" aria-live="polite" style="margin:8px 0 0">الموقع الحالي: دار الشيوخ، الجلفة</p>
+    <p id="locstatus" class="mut" aria-live="polite" style="margin:8px 0 0"></p>
   </div>
 
   <div class="card times" id="times"></div>
@@ -184,15 +184,42 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px 16px 44px}
   <div class="card" id="dailyCard"></div>
 
   <div class="card">
-    <h3>⏱️ ضبط الدقائق حسب مسجدك</h3>
-    <p class="mut" style="margin:0 0 8px">يتم حفظ الفروق تلقائيًا؛ ويمكنك تعديل أي صلاة لتطابق رزنامة حيك.</p>
-    <div id="adjBox" class="grid2"></div>
-    <div class="row"><button class="btn alt" id="adjReset" type="button">تصفير الضبط</button></div>
+    <h3>⏱️ وضع المواقيت</h3>
+    <div class="row" style="margin:0 0 8px">
+      <button class="btn" id="modeAuto" type="button">⚙️ تلقائي</button>
+      <button class="btn alt" id="modeOfficial" type="button">📜 جدول الوزارة</button>
+      <button class="btn alt" id="modeManual" type="button">✍️ يدوي</button>
+    </div>
+    <p class="mut" id="modeNote" style="margin:0 0 8px"></p>
+    <div id="offBox" hidden>
+      <label class="mut" for="offMonth">الشهر (للأسطر التي تبدأ برقم اليوم فقط)</label>
+      <input type="month" id="offMonth" class="inp">
+      <label class="mut" for="offText" style="display:block;margin-top:8px">استيراد جدول آخر يخص الموقع المختار حاليًا — اختياري (سطر لكل يوم: التاريخ ثم 6 أوقات: الفجر الشروق الظهر العصر المغرب العشاء)</label>
+      <textarea id="offText" class="inp" rows="6" dir="ltr" placeholder="2026-12-21 06:20 07:50 12:45 15:22 17:43 19:05&#10;22 06:21 07:50 12:46 15:23 17:43 19:06"></textarea>
+      <div class="row"><button class="btn" id="offImport" type="button">استيراد</button><button class="btn alt" id="offClear" type="button">مسح الجدول</button></div>
+      <p class="mut" id="offStatus" style="margin:6px 0 0"></p>
+    </div>
+    <div id="adjBox"></div>
+    <div class="row"><button class="btn alt" id="adjReset" type="button">تصفير التعديل اليدوي</button></div>
   </div>
 
   <div class="card">
-    <h3>🔔 الأذان</h3>
-    <div id="alert" class="dh" style="color:var(--acc)"></div>
+    <h3>🔔 الأذان والتنبيهات</h3>
+    <label style="display:block;margin:4px 0"><input type="checkbox" id="adOn"> تفعيل تنبيه الأذان عند دخول الوقت</label>
+    <div class="mut" style="margin:8px 0 4px">الصلوات المنبَّه لها</div>
+    <div id="adPrayers"></div>
+    <div class="grid2" style="margin-top:8px">
+      <label class="mut">تنبيه قبل الأذان<select id="adPre"><option value="0">بدون</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option></select></label>
+      <label class="mut">الصوت<select id="adSound"><option value="muezzin">مؤذن (تسجيل حقيقي)</option><option value="tone">نغمة تنبيه</option><option value="url">ملف أذان (رابط)</option><option value="mute">بدون صوت</option></select></label>
+    </div>
+    <input type="url" id="adUrl" class="inp" dir="ltr" placeholder="https://…/adhan.mp3" style="margin-top:8px" hidden>
+    <div id="adMzBox" style="margin-top:8px" hidden><label class="mut" style="display:block">المؤذن<select id="adMuez" class="inp" style="width:100%"></select></label><div class="row" style="margin-top:6px"><button class="btn alt" id="adMzPlay" type="button">▶ استماع للمؤذن</button></div><p class="mut" style="margin:6px 0 0">تسجيلات حقيقية من AlAdhan.com (Islamic Network)، تحتاج اتصالًا بالإنترنت. اختر «عشوائي» ليتغيّر المؤذن في كل صلاة.</p></div>
+    <label class="mut" style="display:block;margin-top:8px">مستوى الصوت <input type="range" id="adVol" min="0" max="1" step="0.1" style="width:100%"></label>
+    <label style="display:block;margin:6px 0"><input type="checkbox" id="adNotify"> إشعار المتصفح</label>
+    <label style="display:block;margin:6px 0"><input type="checkbox" id="adVibrate"> اهتزاز (الجوال)</label>
+    <div class="row"><button class="btn" id="adTest" type="button">🔊 تجربة التنبيه</button><button class="btn alt" id="adStop" type="button">⏹ إيقاف الصوت</button></div>
+    <p class="mut" style="margin:6px 0 0">يعمل التنبيه والصفحة مفتوحة؛ يحتاج المتصفح لنقرة واحدة على الصفحة أولًا ليسمح بالصوت.</p>
+    <div id="alert" class="dh" style="color:var(--acc);margin-top:8px"></div>
     <p class="dh" style="margin:6px 0 0">اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، حَيَّ عَلَى الصَّلَاةِ، حَيَّ عَلَى الْفَلَاحِ، اللَّهُ أَكْبَرُ، لَا إِلَهَ إِلَّا اللَّهُ</p>
   </div>
 </section>
@@ -442,98 +469,263 @@ function route(){
 }
 addEventListener('hashchange',route);
 
-/* مواقيت أذان الجزائر الرسمي — مصححة حسب تسجيل الفيديو (00:00، الجلفة، الأحد 20 ديسمبر 2026 / 10 رجب 1448) */
-const PRAYER_API='https://api.aladhan.com/v1';
-const WILAYAS=[['17','الجلفة'],['16','الجزائر'],['31','وهران'],['25','قسنطينة'],['19','سطيف'],['09','البليدة'],['06','بجاية'],['07','بسكرة'],['30','ورقلة']];
-const $wilaya=$('#wilaya'),$commune=$('#commune');
-WILAYAS.forEach(w=>{const o=document.createElement('option');o.value=w[0];o.textContent=w[0]+' - '+w[1];$wilaya.appendChild(o)});
-
-const OFFICIAL_REF={
-  '2026-12-20':{fajr:380,sunrise:470,dhuhr:765,asr:922,maghrib:1063,isha:1145},
-  '2026-12-19':{fajr:379,sunrise:469,dhuhr:764,asr:921,maghrib:1062,isha:1144}
-};
-let prayerBase={},adj={},hasSavedAdj=false;
-try{const r=localStorage.getItem('prayer_adj');if(r){adj=JSON.parse(r)||{};hasSavedAdj=true;}}catch(e){}
-let place={name:'دار الشيوخ، الجلفة',lat:34.8964,lng:3.4854},prayerTimes={},lastPrayerDate='',alerted={};
+/* مواقيت الصلاة — حساب فلكي بطريقة وزارة الشؤون الدينية الجزائرية (الفجر 18° · العشاء 17° · العصر مثلا الظل)
+   + احتياطات الدقائق المعتمدة (معايَرة على تقويم الجلفة/دار الشيوخ الرسمي). يعمل بدون إنترنت. */
+const WILAYAS=[
+['01','أدرار',27.874,-0.294],['02','الشلف',36.165,1.334],['03','الأغواط',33.800,2.865],['04','أم البواقي',35.875,7.113],
+['05','باتنة',35.556,6.174],['06','بجاية',36.751,5.056],['07','بسكرة',34.850,5.728],['08','بشار',31.617,-2.217],
+['09','البليدة',36.470,2.828],['10','البويرة',36.373,3.902],['11','تمنراست',22.785,5.523],['12','تبسة',35.404,8.124],
+['13','تلمسان',34.878,-1.315],['14','تيارت',35.371,1.317],['15','تيزي وزو',36.717,4.050],['16','الجزائر',36.753,3.059],
+['17','الجلفة',34.6714,3.2631],['18','جيجل',36.820,5.766],['19','سطيف',36.191,5.414],['20','سعيدة',34.830,0.152],
+['21','سكيكدة',36.876,6.909],['22','سيدي بلعباس',35.190,-0.631],['23','عنابة',36.900,7.767],['24','قالمة',36.462,7.426],
+['25','قسنطينة',36.365,6.615],['26','المدية',36.264,2.750],['27','مستغانم',35.932,0.089],['28','المسيلة',35.705,4.542],
+['29','معسكر',35.396,0.140],['30','ورقلة',31.949,5.325],['31','وهران',35.697,-0.633],['32','البيض',33.680,1.020],
+['33','إليزي',26.507,8.483],['34','برج بوعريريج',36.073,4.761],['35','بومرداس',36.766,3.477],['36','الطارف',36.767,8.314],
+['37','تندوف',27.674,-8.147],['38','تيسمسيلت',35.607,1.811],['39','الوادي',33.368,6.867],['40','خنشلة',35.436,7.143],
+['41','سوق أهراس',36.286,7.951],['42','تيبازة',36.589,2.448],['43','ميلة',36.450,6.264],['44','عين الدفلى',36.264,1.968],
+['45','النعامة',33.267,-0.317],['46','عين تموشنت',35.298,-1.140],['47','غرداية',32.490,3.674],['48','غليزان',35.737,0.556],
+['49','تيميمون',29.263,0.230],['50','برج باجي مختار',21.327,0.955],['51','أولاد جلال',34.427,5.066],['52','بني عباس',30.133,-2.167],
+['53','عين صالح',27.197,2.481],['54','عين قزام',19.567,5.767],['55','تقرت',33.100,6.067],['56','جانت',24.554,9.485],
+['57','المغير',33.950,5.917],['58','المنيعة',30.583,2.883]];
+/* بلديات إضافية (الجلفة) — بقية الولايات: عاصمة الولاية، أو «موقعي الحالي» لأي بلدية أخرى */
+const COMMUNES={'17':[['الجلفة',34.6714,3.2631],['دار الشيوخ',34.8964,3.4854],['عين وسارة',35.4514,2.9058],['حاسي بحبح',35.1722,3.0225],['مسعد',34.1556,3.5]]};
 const NAMES=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
-const parseTime=v=>{const m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
-const fmtMin=n=>{n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
-const todayKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const ORDER=['fajr','dhuhr','asr','maghrib','isha'];
+const CALIB={fajr:1,sunrise:0.6,dhuhr:1,asr:1.5,maghrib:5,isha:1.5};
+const HOME={w:'17',c:1};
+const $wilaya=$('#wilaya'),$commune=$('#commune');
+$wilaya.innerHTML='<option value="">— اختر الولاية —</option>'+WILAYAS.map(w=>'<option value="'+w[0]+'">'+w[0]+' - '+w[1]+'</option>').join('');
 
-function applyAdj(){
-  const key=todayKey(),ref=OFFICIAL_REF[key];
-  const isDjelfa=Math.abs(place.lat-34.8964)<0.35||place.name.includes('الجلفة');
-  NAMES.forEach(([k])=>{
-    if(!hasSavedAdj && ref && isDjelfa && prayerBase[k]!=null){
-      adj[k]=ref[k]-prayerBase[k];
-    }
-    if(prayerBase[k]!=null)prayerTimes[k]=prayerBase[k]+(Number(adj[k])||0);
+const pad2=n=>String(n).padStart(2,'0');
+const fmtMin=n=>{n=Math.round(((n%1440)+1440)%1440);return pad2(Math.floor(n/60))+':'+pad2(n%60)};
+const parseTime=v=>{const m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
+
+/* ---- الحساب الفلكي ---- */
+function solar(y,m,d,lat,lng,tz){
+  const rad=Math.PI/180,deg=180/Math.PI;
+  const n=Date.UTC(y,m-1,d,12)/864e5+2440587.5-2451545.0;
+  const L=(280.460+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*rad;
+  const lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*rad,eps=(23.439-0.0000004*n)*rad;
+  const dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+  const RA=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam))*deg/15;
+  let e=L/15-((RA+24)%24);if(e>12)e-=24;if(e<-12)e+=24;e*=60;
+  const noon=720-4*lng-e+tz*60;
+  const ha=a=>{const c=(Math.sin(a*rad)-Math.sin(lat*rad)*Math.sin(dec))/(Math.cos(lat*rad)*Math.cos(dec));return Math.acos(Math.max(-1,Math.min(1,c)))*deg*4};
+  const asrA=Math.atan(1/(1+Math.tan(Math.abs(lat*rad-dec))))*deg;
+  return {fajr:noon-ha(-18),sunrise:noon-ha(-0.833),dhuhr:noon,asr:noon+ha(asrA),maghrib:noon+ha(-0.833),isha:noon+ha(-17)};
+}
+
+/* ---- الإعدادات المحفوظة ---- */
+const MUEZ=[['a9','مشاري العفاسي – أذان ١','https://cdn.aladhan.com/audio/adhans/a9.mp3'],['a7','مشاري العفاسي – أذان ٢','https://cdn.aladhan.com/audio/adhans/a7.mp3'],['a4','مشاري العفاسي – أذان دبي (One TV)','https://cdn.aladhan.com/audio/adhans/a4.mp3'],['a11','منصور الزهراني','https://cdn.aladhan.com/audio/adhans/a11-mansour-al-zahrani.mp3'],['a1','أحمد النفيس','https://cdn.aladhan.com/audio/adhans/a1.mp3'],['a2','الحافظ مصطفى أوزجان (تركيا)','https://cdn.aladhan.com/audio/adhans/a2.mp3']];
+const pickMuez=id=>{const m=MUEZ.find(x=>x[0]===id);return m||MUEZ[Math.floor(Math.random()*MUEZ.length)]};
+const AD_DEF=()=>({on:true,pre:0,sound:'muezzin',muez:'a9',url:'',vol:0.8,notify:false,vibrate:true,prayers:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1}});
+let cfg={mode:'official',adj:{},loc:{...HOME},adhan:AD_DEF()};
+try{const r=JSON.parse(localStorage.getItem('prayer_cfg_v3')||'null');if(r&&typeof r==='object'){
+  if(r.mode==='manual'||r.mode==='official')cfg.mode=r.mode;
+  if(r.adhan&&typeof r.adhan==='object'){const a=r.adhan,d=AD_DEF();
+    cfg.adhan={on:a.on!==false,pre:[0,5,10,15].includes(+a.pre)?+a.pre:0,sound:['muezzin','tone','url','mute'].includes(a.sound)?a.sound:'muezzin',muez:(a.muez==='rand'||MUEZ.some(m=>m[0]===a.muez))?a.muez:'a9',url:/^https:\/\//i.test(a.url||'')?String(a.url).slice(0,500):'',vol:Math.max(0,Math.min(1,isFinite(+a.vol)?+a.vol:.8)),notify:!!a.notify,vibrate:a.vibrate!==false,prayers:Object.assign(d.prayers,a.prayers&&typeof a.prayers==='object'?a.prayers:{})}}
+  if(r.adj&&typeof r.adj==='object')NAMES.forEach(([k])=>{const v=parseInt(r.adj[k],10);if(isFinite(v)&&Math.abs(v)<=180)cfg.adj[k]=v});
+  if(r.loc&&typeof r.loc==='object')cfg.loc=r.loc}}catch(e){}
+const saveCfg=()=>{try{localStorage.setItem('prayer_cfg_v3',JSON.stringify(cfg))}catch(e){}};
+
+/* ---- الموقع ---- */
+let place={name:'',lat:0,lng:0};
+const inAlgeria=p=>p.lat>18&&p.lat<38&&p.lng>-9&&p.lng<12.5;
+const tzOff=p=>inAlgeria(p)?60:-new Date().getTimezoneOffset();
+function nowIn(p){
+  const d=new Date(),t=new Date(d.getTime()+tzOff(p)*60000);
+  return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate(),min:t.getUTCHours()*60+t.getUTCMinutes()+t.getUTCSeconds()/60};
+}
+function communesOf(code){const w=WILAYAS.find(x=>x[0]===code);if(!w)return [];return COMMUNES[code]||[[w[1],w[2],w[3]]]}
+function fillCommunes(code,sel){
+  const list=communesOf(code);$commune.disabled=!list.length;
+  $commune.innerHTML=list.length?list.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join(''):'<option value="">اختر الولاية أولًا</option>';
+  if(list.length)$commune.value=String(Math.min(sel||0,list.length-1));
+}
+function placeFromCfg(){
+  const l=cfg.loc||{};
+  if(l.geo&&isFinite(l.lat)&&isFinite(l.lng)){$wilaya.value='';fillCommunes('');$commune.innerHTML='<option>موقعي الحالي</option>';return {name:'موقعي الحالي',lat:+l.lat,lng:+l.lng}}
+  const code=WILAYAS.some(w=>w[0]===l.w)?l.w:HOME.w,list=communesOf(code),c=list[Math.min(+l.c||0,list.length-1)]||list[0];
+  $wilaya.value=code;fillCommunes(code,+l.c||0);
+  const w=WILAYAS.find(x=>x[0]===code);
+  return {name:(list.length>1||code==='17')?c[0]+'، '+w[1]:'ولاية '+w[1],lat:c[1],lng:c[2]};
+}
+function setPlace(p){place=p;$('#locstatus').textContent='الموقع المعتمد: '+p.name;saveCfg();refresh()}
+
+/* ---- المواقيت ---- */
+let cache={key:'',y:null,t:null,n:null};
+/* جدول الوزارة الرسمي — الجلفة 1448هـ (16/06/2026 → 05/06/2027): فجر، شروق، ظهر، عصر، مغرب، عشاء */
+const DJ_START='2026-06-16',DJ_ROWS='034805341248163520052141 034805341248163520062142 034805341249163520062142 034805341249163620062142 034805351249163620072143 034905351249163620072143 034905351250163620072143 034905351250163620072143 034905361250163720072143 035005361250163720072143 035005361250163720072143 035105371251163720072143 035105371251163820082143 035105371251163820082143 035205381251163820082143 035305381251163820072143 035305391252163820072143 035405391252163820072143 035405391252163920072142 035505401252163920072142 035605401252163920072142 035605411252163920072141 035705421253163920062141 035805421253163920062140 035905431253163920062140 040005431253164020062139 040005441253164020052139 040105441253164020052138 040205451253164020042137 040305461253164020042137 040405461254164020042136 040505471254164020032135 040605481254164020032134 040705481254164020022133 040805491254164020012133 040905501254164020012132 041005501254164020002131 041105511254164020002130 041205521254164019592129 041305521254164019582128 041405531254164019582127 041505541254164019572126 041605551254164019562125 041705551254163919552124 041805561254163919542123 041905571254163919542121 042105581254163919532120 042205581254163919522119 042305591254163919512118 042406001254163819502117 042506001254163819492115 042606011253163819482114 042706021253163819472113 042806031253163719462111 042906031253163719452110 043006041253163719442109 043106051253163619432107 043206061253163619422106 043306061252163519412105 043506071252163519402103 043606081252163519392102 043706091252163419372100 043806091252163419362059 043906101251163319352057 044006111251163319342056 044106121251163219332055 044206121251163219312053 044306131250163119302052 044406141250163119292050 044506151250163019282049 044606151250162919262047 044706161249162919252045 044806171249162819242044 044906171249162819222042 045006181248162719212041 045106191248162619202039 045206201248162619182038 045306201248162519172036 045406211247162419162035 045506221247162319142033 045506221247162319132032 045606231246162219122030 045706241246162119102028 045806251246162019092027 045906251245162019072025 050006261245161919062024 050106271244161819052022 050206271244161719032021 050306281244161619022019 050306291243161619002018 050406301243161518592016 050506301243161418582014 050606311242161318562013 050706321242161218552011 050806321242161118532010 050906331241161018522008 050906341241160918502007 051006351241160818492005 051106351240160818482004 051206361240160718462002 051306371240160618452001 051306381239160518431959 051406381239160418421958 051506391238160318401956 051606401238160218391955 051706401238160118381953 051706411237160018361952 051806421237155918351951 051906431237155818331949 052006431237155718321948 052006441236155618311946 052106451236155518291945 052206461236155418281944 052306471235155318271942 052406471235155218251941 052406481235155118241940 052506491234155018231938 052606501234154918211937 052706501234154818201936 052806511234154718191934 052806521233154618171933 052906531233154618161932 053006541233154518151931 053106551233154418141930 053106551233154318121928 053206561232154218111927 053306571232154118101926 053406581232154018091925 053506591232153918081924 053507001232153818061923 053607011232153718051922 053707011231153718041921 053807021231153618031920 053807031231153518021919 053907041231153418011918 054007051231153318001917 054107061231153217591916 054207071231153217581915 054307081231153117571914 054307091231153017561913 054407101231152917551912 054507111231152917541912 054607121231152817531911 054707121231152717521910 054707131231152717511909 054807141231152617511909 054907151231152517501908 055007161231152517491907 055107171231152417481907 055207181232152417481906 055207191232152317471906 055307201232152317461905 055407211232152217461905 055507221232152217451904 055607231232152117441904 055707241233152117441903 055707251233152117431903 055807261233152017431903 055907271233152017421902 060007281234152017421902 060107291234151917421902 060107301234151917411902 060207311234151917411901 060307321235151917411901 060407331235151817401901 060507341235151817401901 060507341236151817401901 060607351236151817401901 060707361237151817401901 060807371237151817391901 060907381237151817391901 060907391238151817391901 061007401238151817391901 061107411239151817391901 061207411239151817391901 061207421239151817391901 061307431240151817401901 061407441240151917401902 061407441241151917401902 061507451241151917401902 061607461242151917401902 061607471242152017411903 061707471243152017411903 061807481243152017411903 061807481244152117421904 061907491244152117421904 061907501245152217421905 062007501245152217431905 062007511246152317431906 062107511246152317441906 062107521247152417441907 062207521247152417451907 062207531248152517461908 062307531248152517461908 062307531249152617471909 062307541249152617471910 062407541249152717481910 062407541250152817491911 062407541250152817501912 062507551251152917501912 062507551251153017511913 062507551252153117521914 062507551252153117531914 062507551253153217531915 062607551253153317541916 062607551254153417551917 062607551254153517561917 062607551254153517571918 062607551255153617581919 062607551255153717591920 062607551256153818001921 062607551256153918011921 062607551256154018021922 062607541257154018021923 062607541257154118031924 062507541257154218041925 062507541258154318051926 062507531258154418061927 062507531258154518071927 062507521259154618081928 062407521259154618091929 062407511259154718101930 062407511300154818111931 062307501300154918121932 062307501300155018131933 062207491300155118141933 062207491300155218151934 062107481301155218161935 062107471301155318171936 062007471301155418181937 062007461301155518191938 061907451301155618201939 061807441301155718211940 061807441301155818221941 061707431301155818231941 061607421302155918251942 061607411302160018251943 061507401302160118261944 061407391302160118271945 061307381302160218281946 061207371302160318291947 061107361302160418301948 061107351302160418311948 061007341302160518321949 060907331302160618331950 060807321302160718341951 060707311301160718351952 060607301301160818361953 060507291301160818371954 060407281301160918381954 060307271301161018391955 060207261301161018401956 060007241301161118411957 055907231301161218421958 055807221301161218431959 055707211300161318431959 055607201300161318442000 055507181300161418452001 055307171300161418462002 055207161300161518472003 055107151259161518482004 055007131259161618492005 054807121259161618502005 054707111259161718502006 054607091259161718512007 054407081258161818522008 054307071258161818532009 054207051258161818542010 054007041258161918552010 053907031257161918552011 053807011257162018562012 053607001257162018572013 053506591256162018582014 053306571256162118592015 053206561256162119002016 053006541256162119002016 052906531255162219012017 052706521255162219022018 052606501255162219032019 052506491254162319042020 052306471254162319042021 052206461254162319052022 052006451253162319062023 051906431253162419072024 051706421253162419072024 051506401253162419082025 051406391252162419092026 051206381252162419102027 051106361252162519112028 050906351251162519112029 050806341251162519122030 050606321251162519132031 050506311250162519142032 050306291250162519152033 050206281250162619152034 050006271250162619162035 045906251249162619172036 045706241249162619182037 045606231249162619182038 045406211249162619192039 045206201248162619202040 045106191248162719212041 044906181248162719222042 044806161248162719222043 044606151247162719232044 044506141247162719242045 044306131247162719252046 044206111247162719262047 044006101246162719262048 043906091246162719272049 043706081246162719282050 043606061246162719292051 043406051246162819302052 043306041245162819302053 043106031245162819312054 043006021245162819322055 042906011245162819332056 042706001245162819342058 042605591245162819342059 042405581245162819352100 042305571245162819362101 042205561244162819372102 042005551244162819382103 041905541244162819382104 041805531244162919392105 041705521244162919402106 041505511244162919412108 041405501244162919422109 041305491244162919422110 041205481244162919432111 041005471244162919442112 040905461244162919452113 040805461244162919452114 040705451244162919462115 040605441244163019472116 040505431244163019482117 040405431244163019482118 040305421244163019492119 040205411244163019502121 040105411244163019512122 040005401244163019512123 035905401244163019522124 035805391244163119532125 035705391244163119542126 035705381245163119542127 035605381245163119552127 035505371245163119562128 035405371245163119562129 035405361245163219572130 035305361245163219572131 035205361245163219582132 035205351245163219592133 035105351246163219592134 035105351246163220002134 035005351246163320002135'.split(' ');
+const DJ_REF={lat:34.6714,lng:3.2631};
+let OFF={ref:{lat:34.6714,lng:3.2631},days:{}};
+try{const r=JSON.parse(localStorage.getItem('prayer_official_v1')||'null');if(r&&r.days&&typeof r.days==='object')OFF=r}catch(e){}
+const saveOff=()=>{try{localStorage.setItem('prayer_official_v1',JSON.stringify(OFF))}catch(e){}};
+function parseOfficial(text,monthStr){
+  const out={},bad=[];const mm=/^(\d{4})-(\d{2})$/.exec(monthStr||'');
+  String(text||'').split(/\r?\n/).forEach((ln,i)=>{
+    ln=ln.replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-1776).trim();if(!ln)return;
+    const times=[...ln.matchAll(/(\d{1,2})\s*[:：]\s*(\d{2})/g)].map(m=>+m[1]*60+ +m[2]);
+    if(times.length<6){bad.push(i+1);return}
+    const head=ln.slice(0,ln.search(/\d{1,2}\s*[:：]\s*\d{2}/)).trim();let y,mo,d,m;
+    if(m=head.match(/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/)){y=+m[1];mo=+m[2];d=+m[3]}
+    else if(m=head.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/)){d=+m[1];mo=+m[2];y=+m[3]}
+    else if(m=head.match(/(\d{1,2})/)){if(!mm){bad.push(i+1);return}d=+m[1];y=+mm[1];mo=+mm[2]}
+    else{bad.push(i+1);return}
+    if(mo<1||mo>12||d<1||d>31||times.slice(0,6).some(t=>t>1439)){bad.push(i+1);return}
+    const t=times.slice(0,6);if(t.some((v,j)=>j&&v<t[j-1])){bad.push(i+1);return}
+    out[y+'-'+pad2(mo)+'-'+pad2(d)]=t;
+  });
+  return {out,bad};
+}
+const isDjelfaCity=()=>!cfg.loc.geo&&cfg.loc.w==='17'&&(+cfg.loc.c||0)<=1;
+function djRow(dk){const i=Math.round((Date.UTC(+dk.slice(0,4),+dk.slice(5,7)-1,+dk.slice(8,10))-Date.UTC(2026,5,16))/864e5);
+  const r=DJ_ROWS[i];return (i>=0&&r)?[0,4,8,12,16,20].map(o=>+r.slice(o,o+2)*60+ +r.slice(o+2,o+4)):null}
+function dayAt(n,off){
+  const d=new Date(Date.UTC(n.y,n.m-1,n.d+off)),Y=d.getUTCFullYear(),M=d.getUTCMonth()+1,D=d.getUTCDate();
+  const tz=tzOff(place)/60,s=solar(Y,M,D,place.lat,place.lng,tz),alg=inAlgeria(place),b={},f={};
+  const dk=Y+'-'+pad2(M)+'-'+pad2(D);
+  let row=null,ref=null,src='calc';
+  if(cfg.mode!=='auto'){
+    if(OFF.days[dk]){row=OFF.days[dk];ref=OFF.ref;src='import'}
+    else{const r=djRow(dk);if(r){row=r;ref=isDjelfaCity()?null:DJ_REF;src=ref?'shift':'exact'}}
+  }
+  const sr=(row&&ref)?solar(Y,M,D,ref.lat,ref.lng,tz):null;
+  NAMES.forEach(([k],j)=>{
+    b[k]=row?Math.round(row[j]+(sr?(s[k]-sr[k]):0)):Math.round(s[k]+(alg?(CALIB[k]||0):0));
+    f[k]=b[k]+(cfg.mode==='manual'?(+cfg.adj[k]||0):0)});
+  b._src=src;
+  return {b,f};
+}
+const dayKey=n=>n.y+'-'+pad2(n.m)+'-'+pad2(n.d);
+function refresh(){
+  const n=nowIn(place);
+  cache={key:dayKey(n),y:dayAt(n,-1),t:dayAt(n,0),n:dayAt(n,1)};
+  const alg=inAlgeria(place);
+  $('#methodnote').textContent=(alg?'حساب فلكي بطريقة وزارة الشؤون الدينية (الفجر 18° · العشاء 17° · العصر مثلا الظل) مع احتياطات الدقائق':'حساب فلكي (الفجر 18° · العشاء 17°) بتوقيت جهازك — خارج الجزائر قد تختلف المواقيت الرسمية')+' · '+place.name+({exact:' · وفق جدول وزارة الشؤون الدينية والأوقاف (الجلفة 1448هـ)',shift:' · جدول الوزارة (الجلفة) مع فرق الموقع — تقريبي',import:' · وفق الجدول الذي استوردته',calc:cfg.mode==='auto'?'':' · خارج نطاق جدول الوزارة، فاستُخدم الحساب'}[cache.t.b._src]||'')+(cfg.mode==='manual'?' · مع تعديلك اليدوي':'');
+  $('#prayerSubNote').textContent='مواقيت أذان الجزائر الرسمي · '+place.name;
+  syncMode();renderTimes();
+}
+function renderTimes(){
+  const n=nowIn(place),T=cache.t.f,nowMin=n.min;
+  const ev=[{k:'isha',t:cache.y.f.isha-1440}].concat(ORDER.map(k=>({k,t:T[k]})),[{k:'fajr',t:cache.n.f.fajr+1440}]);
+  let ni=ev.findIndex(e=>e.t>nowMin);if(ni<1)ni=ev.length-1;
+  const next=ev[ni],prev=ev[ni-1];
+  const diff=Math.max(0,Math.floor((next.t-nowMin)*60)),span=Math.max(1,(next.t-prev.t)*60);
+  const ratio=Math.max(0,Math.min(1,1-diff/span));
+  $('#ringArc').setAttribute('stroke-dashoffset',String(314.16*(1-ratio)));
+  const nm=(NAMES.find(x=>x[0]===next.k)||[])[1]||'';
+  $('#nname').textContent=nm;$('#ntime').textContent=fmtMin(next.t);
+  $('#ncd').textContent=pad2(Math.floor(diff/3600))+':'+pad2(Math.floor(diff%3600/60))+':'+pad2(diff%60);
+  $('#locChip').textContent='📍 '+place.name;
+  let cur=prev.k;if(cur==='fajr'&&nowMin>=T.sunrise&&nowMin<T.dhuhr)cur='sunrise';
+  $('#stripTimes').innerHTML=NAMES.map(([k,nn])=>`<div class="strip-item ${k===cur?'cur':''}">${nn}<b>${fmtMin(T[k])}</b></div>`).join('');
+  $('#times').innerHTML=NAMES.map(([k,nn])=>`<div class="t ${k===cur?'cur':''}"><span>${nn}</span><span>${fmtMin(T[k])}</span></div>`).join('');
+  adhanCheck(next.k,nm,diff);
+}
+const alerted={};
+/* ---- تنبيه الأذان ---- */
+let actx=null,curAudio=null;
+function unlockAudio(){try{if(!actx&&(window.AudioContext||window.webkitAudioContext))actx=new (window.AudioContext||window.webkitAudioContext)();if(actx&&actx.state==='suspended')actx.resume()}catch(e){}}
+addEventListener('pointerdown',unlockAudio,{passive:true});addEventListener('keydown',unlockAudio);
+function playTone(vol,notes){unlockAudio();if(!actx)return;const t0=actx.currentTime;
+  (notes||[523,659,784,659,523]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+    const t=t0+i*.45;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*.5,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.42);o.start(t);o.stop(t+.45)})}
+function playAdhanSound(pre){const a=cfg.adhan;if(a.sound==='mute')return;
+  if(a.sound==='muezzin'&&!pre){const m=pickMuez(a.muez);try{if(curAudio)curAudio.pause();curAudio=new Audio(m[2]);curAudio.volume=a.vol;curAudio.play().catch(()=>playTone(a.vol))}catch(e){playTone(a.vol)}return}
+  if(a.sound==='url'&&a.url&&!pre){try{if(curAudio)curAudio.pause();curAudio=new Audio(a.url);curAudio.volume=a.vol;curAudio.play().catch(()=>playTone(a.vol))}catch(e){playTone(a.vol)}return}
+  playTone(a.vol,pre?[659,784]:null)}
+function fireAdhan(title,body,pre){
+  $('#alert').textContent=body;playAdhanSound(pre);
+  if(cfg.adhan.vibrate&&navigator.vibrate)try{navigator.vibrate(pre?[200]:[300,150,300,150,300])}catch(e){}
+  if(cfg.adhan.notify&&'Notification' in window&&Notification.permission==='granted')try{new Notification(title,{body})}catch(e){}
+}
+function adhanCheck(k,nm,diff){
+  const a=cfg.adhan;if(!a.on||window.ADMIN_ALERT===false||!a.prayers[k])return;
+  const id=cache.key+k;
+  if(a.pre>0&&diff<=a.pre*60&&diff>1&&!alerted['p'+id]){alerted['p'+id]=true;fireAdhan('نور الإيمان','بقي '+Math.ceil(diff/60)+' دقائق على صلاة '+nm,true)}
+  if(diff<=1&&!alerted[id]){alerted[id]=true;fireAdhan('حان وقت صلاة '+nm,'حان الآن وقت صلاة '+nm+' 🕌',false)}
+}
+(function(){const a=()=>cfg.adhan;
+  $('#adPrayers').innerHTML=NAMES.filter(([k])=>k!=='sunrise').map(([k,n])=>'<label style="display:inline-block;margin:2px 12px 2px 0"><input type="checkbox" data-k="'+k+'"> '+n+'</label>').join('');
+  const load=()=>{$('#adOn').checked=a().on;$('#adPre').value=String(a().pre);$('#adSound').value=a().sound;$('#adUrl').value=a().url;$('#adUrl').hidden=a().sound!=='url';$('#adMzBox').hidden=a().sound!=='muezzin';$('#adMuez').value=a().muez;
+    $('#adVol').value=a().vol;$('#adNotify').checked=a().notify;$('#adVibrate').checked=a().vibrate;
+    $('#adPrayers').querySelectorAll('input').forEach(i=>i.checked=!!a().prayers[i.dataset.k])};
+  const sv=()=>{saveCfg()};
+  $('#adOn').onchange=e=>{a().on=e.target.checked;sv()};
+  $('#adPre').onchange=e=>{a().pre=+e.target.value;sv()};
+  $('#adSound').onchange=e=>{a().sound=e.target.value;$('#adUrl').hidden=a().sound!=='url';$('#adMzBox').hidden=a().sound!=='muezzin';sv()};
+  $('#adMuez').innerHTML=MUEZ.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('')+'<option value="rand">🎲 عشوائي</option>';
+  $('#adMuez').onchange=e=>{a().muez=e.target.value;sv()};
+  $('#adMzPlay').onclick=()=>{unlockAudio();const m=pickMuez($('#adMuez').value);try{if(curAudio)curAudio.pause();curAudio=new Audio(m[2]);curAudio.volume=a().vol;curAudio.play().catch(()=>{$('#alert').textContent='تعذّر تشغيل الأذان، تأكد من الاتصال بالإنترنت'})}catch(e){}};
+  $('#adUrl').onchange=e=>{const v=e.target.value.trim();if(v&&!/^https:\/\//i.test(v)){e.target.value='';a().url='';$('#alert').textContent='الرابط يجب أن يبدأ بـ https://';return}a().url=v;sv()};
+  $('#adVol').oninput=e=>{a().vol=+e.target.value;sv()};
+  $('#adVibrate').onchange=e=>{a().vibrate=e.target.checked;sv()};
+  $('#adNotify').onchange=e=>{if(e.target.checked){if(!('Notification' in window)){e.target.checked=false;$('#alert').textContent='المتصفح لا يدعم الإشعارات';return}
+    Notification.requestPermission().then(p=>{a().notify=p==='granted';e.target.checked=a().notify;if(p!=='granted')$('#alert').textContent='لم يُمنح إذن الإشعارات';sv()})}else{a().notify=false;sv()}};
+  $('#adPrayers').onchange=e=>{const k=e.target.dataset.k;if(k){a().prayers[k]=e.target.checked?1:0;sv()}};
+  $('#adTest').onclick=()=>{unlockAudio();fireAdhan('تجربة','هذه تجربة تنبيه الأذان 🔊',false)};
+  $('#adStop').onclick=()=>{try{if(curAudio)curAudio.pause()}catch(e){}};
+  load();
+})();
+
+/* ---- الوضع: تلقائي / يدوي ---- */
+const adjBox=$('#adjBox');
+function buildAdj(){
+  adjBox.innerHTML='';
+  NAMES.forEach(([k,nn])=>{
+    const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px;margin:6px 0';
+    const lb=document.createElement('span');lb.textContent=nn;lb.style.cssText='min-width:58px;font-weight:700';
+    const mk=(t,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent=t;b.style.cssText='padding:6px 12px;min-width:40px';b.onclick=fn;return b};
+    const inp=document.createElement('input');inp.type='time';inp.className='inp';inp.dataset.k=k;inp.style.cssText='flex:1;min-width:0;text-align:center';
+    const bump=dv=>{cfg.adj[k]=Math.max(-180,Math.min(180,(+cfg.adj[k]||0)+dv));saveCfg();refresh()};
+    inp.onchange=()=>{const v=parseTime(inp.value);if(v==null)return;cfg.adj[k]=Math.max(-180,Math.min(180,v-cache.t.b[k]));saveCfg();refresh()};
+    row.append(lb,mk('−',()=>bump(-1)),inp,mk('+',()=>bump(1)));adjBox.appendChild(row);
   });
 }
-
-async function fetchPrayerTimes(force=false){
-  const key=todayKey();
-  if(!force&&key===lastPrayerDate&&Object.keys(prayerTimes).length)return;
-  const d=new Date(),date=String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear();
-  try{
-    const u=PRAYER_API+'/timings/'+date+'?latitude='+place.lat+'&longitude='+place.lng+'&method=19&school=0&timezonestring=Africa/Algiers';
-    const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();if(j.code!==200)throw 0;
-    const t=j.data.timings;
-    prayerBase={fajr:parseTime(t.Fajr),sunrise:parseTime(t.Sunrise),dhuhr:parseTime(t.Dhuhr),asr:parseTime(t.Asr),maghrib:parseTime(t.Maghrib),isha:parseTime(t.Isha)};
-    applyAdj();lastPrayerDate=key;
-    $('#methodnote').textContent='مطابق لأذان الجزائر الرسمي (تسجيل الشاشة: 06:20 · 07:50 · 12:45 · 15:22 · 17:43 · 19:05) · '+place.name;
-    renderTimes();
-  }catch(e){
-    const ref=OFFICIAL_REF[key]||OFFICIAL_REF['2026-12-20'];
-    prayerBase={...ref};applyAdj();lastPrayerDate=key;
-    $('#methodnote').textContent='الوضع المحلي المطابق لأذان الجزائر · '+place.name;
-    renderTimes();
-  }
+function syncMode(){
+  const m=cfg.mode,man=m==='manual';
+  $('#modeAuto').className='btn'+(m==='auto'?'':' alt');$('#modeOfficial').className='btn'+(m==='official'?'':' alt');$('#modeManual').className='btn'+(man?'':' alt');
+  $('#modeNote').textContent=man?'يدوي: عدّل وقت أي صلاة مباشرةً أو بزر ± (دقيقة)؛ يُحفظ الفرق ويُطبَّق كل يوم فوق جدول الوزارة (أو الحساب خارج مدّته).':m==='official'?'جدول الوزارة: المواقيت الرسمية الواردة في رزنامة وزارة الشؤون الدينية والأوقاف (الجلفة ودار الشيوخ) 1448هـ تُعتمد كما هي بلا تعديل. للمواقع الأخرى يُضاف فرق الموقع.':'تلقائي: تُحسب المواقيت يوميًا حسب الولاية/البلدية أو موقعك، ولا يتطلب اتصالًا بالإنترنت.';
+  $('#offBox').hidden=m!=='official';adjBox.hidden=!man;$('#adjReset').parentElement.hidden=!man;
+  const nd=Object.keys(OFF.days).length;$('#offStatus').textContent=nd?('المحفوظ: '+nd+' يومًا في الجدول'):'لا يوجد جدول مستورد بعد.';
+  adjBox.querySelectorAll('input[data-k]').forEach(i=>{if(document.activeElement!==i&&cache.t)i.value=fmtMin(cache.t.f[i.dataset.k])});
 }
-
-function renderTimes(){
-  const now=new Date(),nowMin=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
-  const order=['fajr','dhuhr','asr','maghrib','isha'];
-  let next=order.find(k=>prayerTimes[k]>nowMin);let tomorrow=false;if(!next){next='fajr';tomorrow=true}
-  const prevKey=order[(order.indexOf(next)-1+order.length)%order.length];
-  const prevMin=prayerTimes[prevKey]-(prevKey==='isha'&&!tomorrow?1440:0);
-  const nextMin=prayerTimes[next]+(tomorrow?1440:0);
-  const diff=Math.max(0,Math.floor((nextMin-nowMin)*60));
-  const totalSpan=Math.max(1,(nextMin-prevMin)*60);
-  const ratio=Math.max(0,Math.min(1,1-(diff/totalSpan)));
-  const circ=314.16;
-  $('#ringArc').setAttribute('stroke-dashoffset',String(circ*(1-ratio)));
-  const nm=NAMES.find(x=>x[0]===next)?.[1]||'';
-  $('#nname').textContent=nm;
-  $('#ntime').textContent=fmtMin(prayerTimes[next]);
-  $('#ncd').textContent=String(Math.floor(diff/3600)).padStart(2,'0')+':'+String(Math.floor(diff%3600/60)).padStart(2,'0')+':'+String(diff%60).padStart(2,'0');
-  $('#locChip').textContent='📍 '+place.name;
-  const cur=order.filter(k=>prayerTimes[k]<=nowMin).pop()||'isha';
-  $('#stripTimes').innerHTML=NAMES.map(([k,n])=>`<div class="strip-item ${k===cur?'cur':''}">${n}<b>${fmtMin(prayerTimes[k])}</b></div>`).join('');
-  $('#times').innerHTML=NAMES.map(([k,n])=>`<div class="t ${k===cur?'cur':''}"><span>${n}</span><span>${fmtMin(prayerTimes[k])}</span></div>`).join('');
-  if(diff<=1&&!alerted[todayKey()+next]&&window.ADMIN_ALERT!==false){alerted[todayKey()+next]=true;$('#alert').textContent='حان الآن وقت صلاة '+nm+' 🕌'}
-}
-
-const adjBox=$('#adjBox');
-function buildAdj(){adjBox.innerHTML='';NAMES.forEach(([k,n])=>{
-  const l=document.createElement('label');l.className='mut';l.textContent=n;
-  const i=document.createElement('input');i.type='number';i.className='inp';i.min=-60;i.max=60;i.value=Number(adj[k])||0;
-  i.oninput=()=>{adj[k]=parseInt(i.value,10)||0;hasSavedAdj=true;try{localStorage.setItem('prayer_adj',JSON.stringify(adj))}catch(e){}applyAdj();renderTimes()};
-  l.appendChild(i);adjBox.appendChild(l);
-})}
+$('#modeAuto').onclick=()=>{cfg.mode='auto';saveCfg();refresh()};
+$('#modeOfficial').onclick=()=>{cfg.mode='official';saveCfg();refresh()};
+$('#offMonth').value=(()=>{const n=nowIn({lat:34.6,lng:3.2});return n.y+'-'+pad2(n.m)})();
+$('#offImport').onclick=()=>{const r=parseOfficial($('#offText').value,$('#offMonth').value);const c=Object.keys(r.out).length;
+  if(c){Object.assign(OFF.days,r.out);OFF.ref={lat:place.lat,lng:place.lng};saveOff();$('#offText').value='';cfg.mode='official';saveCfg();refresh()}
+  $('#offStatus').textContent=(c?'تم استيراد '+c+' يومًا. ':'لم يُستورد شيء. ')+(r.bad.length?'أسطر غير مفهومة: '+r.bad.slice(0,15).join('، '):'')};
+$('#offClear').onclick=()=>{OFF={ref:OFF.ref,days:{}};saveOff();refresh()};
+$('#modeManual').onclick=()=>{cfg.mode='manual';saveCfg();refresh()};
+$('#adjReset').onclick=()=>{cfg.adj={};saveCfg();refresh()};
 buildAdj();
-$('#adjReset').onclick=()=>{adj={};hasSavedAdj=false;try{localStorage.removeItem('prayer_adj')}catch(e){}buildAdj();applyAdj();renderTimes()};
-const WCAP={'17':[34.6714,3.2631],'16':[36.7538,3.0588],'31':[35.6911,-0.6417],'25':[36.365,6.6147],'19':[36.19,5.4108],'09':[36.4702,2.8277],'06':[36.7509,5.0567],'07':[34.85,5.7289],'30':[31.9493,5.3251]};
-function setPlace(p){place=p;lastPrayerDate='';$('#locstatus').textContent='الموقع المعتمد: '+p.name;fetchPrayerTimes(true)}
-function resetLoc(){$wilaya.value='17';$commune.disabled=false;$commune.innerHTML='<option>دار الشيوخ</option><option>الجلفة</option>'}
-$('#homeBtn').onclick=()=>{resetLoc();setPlace({name:'دار الشيوخ، الجلفة',lat:34.8964,lng:3.4854})};
+
+/* ---- أحداث الموقع ---- */
+$wilaya.onchange=()=>{
+  const code=$wilaya.value;if(!code){return}
+  cfg.loc={w:code,c:0};fillCommunes(code,0);
+  const w=WILAYAS.find(x=>x[0]===code),list=communesOf(code),c=list[0];
+  setPlace({name:(code==='17')?c[0]+'، '+w[1]:'ولاية '+w[1],lat:c[1],lng:c[2]});
+};
+$commune.onchange=()=>{
+  const code=$wilaya.value;if(!code)return;const i=+$commune.value||0,list=communesOf(code),c=list[i];if(!c)return;
+  const w=WILAYAS.find(x=>x[0]===code);cfg.loc={w:code,c:i};
+  setPlace({name:(list.length>1||code==='17')?c[0]+'، '+w[1]:'ولاية '+w[1],lat:c[1],lng:c[2]});
+};
+$('#homeBtn').onclick=()=>{cfg.loc={...HOME};setPlace(placeFromCfg())};
 $('#geo').onclick=()=>{
   if(!navigator.geolocation){$('#locstatus').textContent='هذا المتصفح لا يدعم تحديد الموقع';return}
-  navigator.geolocation.getCurrentPosition(p=>{$wilaya.value='';$commune.disabled=true;$commune.innerHTML='<option>موقعي الحالي</option>';setPlace({name:'موقعي الحالي',lat:p.coords.latitude,lng:p.coords.longitude})},()=>{$('#locstatus').textContent='تعذّر تحديد موقعك؛ تأكد من إذن الموقع'})};
-$wilaya.onchange=()=>{const w=WILAYAS.find(x=>x[0]===$wilaya.value);if(!w)return;const c=WCAP[w[0]];$commune.disabled=false;$commune.innerHTML='<option>'+w[1]+'</option>';setPlace({name:'ولاية '+w[1],lat:c[0],lng:c[1]})};
-resetLoc();
-fetchPrayerTimes(true);
-setInterval(()=>{if(lastPrayerDate!==todayKey())fetchPrayerTimes(true);else if(Object.keys(prayerTimes).length)renderTimes()},1000);
+  $('#locstatus').textContent='جارٍ تحديد موقعك…';
+  navigator.geolocation.getCurrentPosition(
+    p=>{cfg.loc={geo:1,lat:p.coords.latitude,lng:p.coords.longitude};setPlace(placeFromCfg())},
+    ()=>{$('#locstatus').textContent='تعذّر تحديد موقعك؛ تأكد من إذن الموقع'},
+    {enableHighAccuracy:false,timeout:15000,maximumAge:600000});
+};
+
+place=placeFromCfg();$('#locstatus').textContent='الموقع المعتمد: '+place.name;
+refresh();
+setInterval(()=>{const n=nowIn(place);if(dayKey(n)!==cache.key)refresh();else renderTimes()},1000);
 
 /* القبلة */
 const KAABA={lat:21.4225,lng:39.8262};let qBearing=0;
@@ -578,10 +770,17 @@ $('#dailyCard').innerHTML=`<h3>🌟 بطاقة اليوم</h3><div class="mut">�
 /* التقويم */
 const _now=new Date();
 const _gDate=_now.toLocaleDateString('ar-DZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const _hDate=_now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});
+const HJ1448=[['محرم','2026-06-16',30],['صفر','2026-07-16',29],['ربيع الأول','2026-08-14',30],['ربيع الثاني','2026-09-13',29],['جمادى الأولى','2026-10-12',30],['جمادى الثانية','2026-11-11',30],['رجب','2026-12-11',29],['شعبان','2027-01-09',30],['رمضان','2027-02-08',30],['شوال','2027-03-10',29],['ذو القعدة','2027-04-08',30],['ذو الحجة','2027-05-08',29]];
+function hijriDZ(){const n=nowIn({lat:34.6,lng:3.2}),t=Date.UTC(n.y,n.m-1,n.d);
+  for(const h of HJ1448){const s0=Date.UTC(+h[1].slice(0,4),+h[1].slice(5,7)-1,+h[1].slice(8,10)),i=Math.round((t-s0)/864e5);if(i>=0&&i<h[2])return (i+1)+' '+h[0]+' 1448 هـ'}
+  return _now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'})}
+const _hDate=hijriDZ();
 $('#hdate').textContent=_gDate+' · '+_hDate;
 $('#calToday').innerHTML='<div style="font-size:22px;font-weight:800;color:var(--pri)">'+_hDate+'</div><div class="mut">'+_gDate+'</div>';
-$('#calList').innerHTML='<div class="occ"><span>ذكرى الإسراء والمعراج</span><span class="mut">الأربعاء 6 جانفي 2027</span></div><div class="occ"><span>أول رمضان (تقديري)</span><span class="mut">أوائل فبراير 2027 (تقديري)</span></div>';
+const OCC=[['عاشوراء 10 محرم 1448','2026-06-25'],['المولد النبوي الشريف 12 ربيع الأول','2026-08-25'],['الإسراء والمعراج 27 رجب','2027-01-06'],['أول رمضان 1448','2027-02-08'],['غزوة بدر الكبرى 17 رمضان','2027-02-24'],['فتح مكة المكرمة 20 رمضان','2027-02-27'],['ليلة القدر 26 رمضان','2027-03-05'],['عيد الفطر المبارك 1 شوال','2027-03-10'],['عيد الأضحى المبارك 10 ذو الحجة','2027-05-17'],['رأس السنة الهجرية 1449','2027-06-06']];
+(function(){const n=nowIn({lat:34.6,lng:3.2}),t0=Date.UTC(n.y,n.m-1,n.d);
+  const L=OCC.filter(o=>Date.UTC(+o[1].slice(0,4),+o[1].slice(5,7)-1,+o[1].slice(8,10))>=t0).slice(0,6);
+  $('#calList').innerHTML=(L.length?L.map(o=>{const d=new Date(o[1]+'T12:00:00Z');return '<div class="occ"><span>'+o[0]+'</span><span class="mut">'+d.toLocaleDateString('ar-DZ',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'</span></div>'}).join(''):'<div class="mut">لا مناسبات قادمة في رزنامة 1448هـ.</div>')+'<p class="mut" style="margin:8px 0 0">المصدر: رزنامة وزارة الشؤون الدينية والأوقاف 1448هـ؛ الأعياد والمناسبات الدينية يؤكدها بلاغ رسمي.</p>'})();
 
 /* فقه وسجود السهو */
 document.querySelectorAll('#fTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fTabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.fp').forEach(p=>p.classList.toggle('on',p.id===b.dataset.f))});
@@ -602,6 +801,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 
 /* ===== القرّاء والمشغّل (everyayah.com، آية بآية) ===== */
 const REC=[['Alafasy_128kbps','مشاري العفاسي'],['Abdurrahmaan_As-Sudais_192kbps','عبد الرحمن السديس'],['Saood_ash-Shuraym_128kbps','سعود الشريم'],['Maher_AlMuaiqly_128kbps','ماهر المعيقلي'],['Husary_128kbps','محمود خليل الحصري'],['Minshawy_Murattal_128kbps','محمد صديق المنشاوي'],['Abdul_Basit_Murattal_192kbps','عبد الباسط عبد الصمد'],['Hudhaify_128kbps','علي الحذيفي'],['Ahmed_ibn_Ali_al-Ajamy_128kbps','أحمد العجمي']];
+REC.push(['Ghamadi_40kbps','سعد الغامدي'],['Salah_Al_Budair_128kbps','صلاح البدير'],['Yasser_Ad-Dussary_128kbps','ياسر الدوسري'],['Nasser_Alqatami_128kbps','ناصر القطامي'],['Abdullah_Basfar_192kbps','عبد الله بصفر'],['Hani_Rifai_192kbps','هاني الرفاعي'],['Khaalid_Abdullaah_al-Qahtaanee_192kbps','خالد القحطاني'],['Muhsin_Al_Qasim_192kbps','محسن القاسم'],['Abdullah_Matroud_128kbps','عبد الله مطرود'],['Ibrahim_Akhdar_32kbps','إبراهيم الأخضر'],['Abu_Bakr_Ash-Shaatree_128kbps','أبو بكر الشاطري'],['Salaah_AbdulRahman_Bukhatir_128kbps','صلاح بخاتر'],['Muhammad_Jibreel_128kbps','محمد جبريل'],['Muhammad_Ayyoub_128kbps','محمد أيوب'],['Mohammad_al_Tablaway_128kbps','محمد الطبلاوي'],['Ahmed_Neana_128kbps','أحمد نعينع'],['Mustafa_Ismail_48kbps','مصطفى إسماعيل'],['Ali_Hajjaj_AlSuesy_128kbps','علي حجاج السويسي'],['Ali_Jaber_64kbps','علي جابر'],['Fares_Abbad_64kbps','فارس عباد'],['Sahl_Yassin_128kbps','سهل ياسين'],['Akram_AlAlaqimy_128kbps','أكرم العلاقمي'],['Ayman_Sowaid_64kbps','أيمن سويد'],['Khalefa_Al_Tunaiji_64kbps','خليفة الطنيجي'],['Yaser_Salamah_128kbps','ياسر سلامة'],['Abdullaah_3awwaad_Al-Juhaynee_128kbps','عبد الله عواد الجهني'],['Nabil_Rifa3i_48kbps','نبيل الرفاعي'],['Abdul_Basit_Mujawwad_128kbps','عبد الباسط عبد الصمد (مجوّد)'],['Husary_Mujawwad_128kbps','محمود خليل الحصري (مجوّد)'],['Minshawy_Mujawwad_192kbps','محمد صديق المنشاوي (مجوّد)']);
 let reciter=LS.get('noor_reciter','Alafasy_128kbps');if(!REC.some(r=>r[0]===reciter))reciter=REC[0][0];
 const ayUrl=(r,s,a)=>'https://everyayah.com/data/'+r+'/'+String(s).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';
 function Player(audio,cb){
@@ -623,6 +823,18 @@ function Player(audio,cb){
 }
 function setReciter(v){reciter=v;LS.set('noor_reciter',v);['#reciterSelect','#mReciter'].forEach(s=>{const e=$(s);if(e)e.value=v})}
 ['#reciterSelect','#mReciter'].forEach(s=>{const e=$(s);e.innerHTML=REC.map(r=>'<option value="'+r[0]+'">'+r[1]+'</option>').join('');e.value=reciter;e.onchange=()=>setReciter(e.value)});
+(function(){const KEY='noor_rec_bad_v1',DAY=864e5;let c=LS.get(KEY,null);
+  const fill=bad=>{const L=REC.filter(r=>!bad.includes(r[0]));if(!L.length||L.length===REC.length)return;
+    ['#reciterSelect','#mReciter'].forEach(q=>{const el=$(q);if(!el)return;el.innerHTML=L.map(r=>'<option value="'+r[0]+'">'+r[1]+'</option>').join('');el.value=L.some(r=>r[0]===reciter)?reciter:L[0][0]});
+    if(!L.some(r=>r[0]===reciter))reciter=L[0][0]};
+  if(c&&Date.now()-c.t<3*DAY){fill(c.bad||[]);return}
+  if(navigator.onLine===false)return;
+  const probe=f=>new Promise(res=>{const a=new Audio();a.preload='metadata';let d=false;const fin=v=>{if(d)return;d=true;try{a.src=''}catch(e){}res(v)};
+    a.onloadedmetadata=()=>fin(true);a.oncanplay=()=>fin(true);a.onerror=()=>fin(false);setTimeout(()=>fin(null),9000);a.src=ayUrl(f,1,1)});
+  setTimeout(async()=>{const bad=[];let okAny=false,i=0;const q=REC.map(r=>r[0]);
+    await Promise.all([0,1,2,3].map(async()=>{while(i<q.length){const f=q[i++];const v=await probe(f);if(v===true)okAny=true;else if(v===false)bad.push(f)}}));
+    if(!okAny)return;LS.set(KEY,{t:Date.now(),bad});fill(bad)},2500);
+})();
 
 /* ===== المصحف ===== */
 const M_NAME='المصحف_برواية_ورش_عن_نافع.pdf',M_ENC=encodeURIComponent(M_NAME),M_TOTAL=604;
@@ -922,77 +1134,4 @@ const def=()=>({site:{name:'',desc:''},items:[],hidden:[],alert:true});
 let D;try{D=Object.assign(def(),JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){D=def()}
 if(!Array.isArray(D.items))D.items=[];if(!Array.isArray(D.hidden))D.hidden=[];if(!D.site)D.site={name:'',desc:''};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert('تعذر الحفظ في هذا المتصفح')}};
-const TYPES={book:'كتاب',audio:'صوتية / درس',dhikr:'ذكر / دعاء'};
-function apply(){
-  HIDDEN=D.hidden.filter(v=>v!=='admin');window.HIDDEN=HIDDEN;window.ADMIN_ALERT=D.alert!==false;
-  if(D.site.name){$('#siteName').textContent=D.site.name;document.title=D.site.name}
-  if(D.site.desc){let m=document.querySelector('meta[name=description]');if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}m.content=D.site.desc}
-  document.querySelectorAll('#bottomNav a,#moreBar a').forEach(a=>{const v=a.getAttribute('href').slice(1);if(v!=='admin'&&v!=='more')a.hidden=HIDDEN.includes(v)});
-  BOOKS.length=BASE;D.items.filter(x=>x.type==='book').forEach(x=>BOOKS.push(['مضافة',x.title,'',x.body||'',x.url||'']));
-  const bi=BCATS.indexOf('مضافة');if(bi>-1)BCATS.splice(bi,1);
-  if(D.items.some(x=>x.type==='book'))BCATS.push('مضافة');else if(curB==='مضافة')curB='الكل';
-  renderB();
-  const ex=D.items.filter(x=>x.type!=='book');
-  $('#extraList').innerHTML=ex.map(x=>'<div class="card"><h3>'+esc(x.title)+'</h3>'+(x.body?'<p style="white-space:pre-wrap;line-height:2">'+esc(x.body)+'</p>':'')+(x.type==='audio'&&x.url?'<audio controls preload="none" src="'+esc(x.url)+'" style="width:100%"></audio>':(x.url?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">فتح الرابط</a>':''))+'</div>').join('');
-  $('#navExtra').hidden=!ex.length||HIDDEN.includes('extra');
-  route();
-}
-/* إحصاءات محلية */
-let S;try{S=JSON.parse(localStorage.getItem(KS)||'{}')}catch(e){S={}}
-S.total=S.total||0;S.days=S.days||{};
-(function(){let seen=false;try{seen=sessionStorage.getItem('noor_seen')==='1'}catch(e){}
-  if(seen)return;const d=new Date().toISOString().slice(0,10);S.total++;S.days[d]=(S.days[d]||0)+1;
-  const ks=Object.keys(S.days).sort();while(ks.length>60)delete S.days[ks.shift()];
-  try{sessionStorage.setItem('noor_seen','1');localStorage.setItem(KS,JSON.stringify(S))}catch(e){}})();
-function renderStats(){const ks=Object.keys(S.days).sort(),today=new Date().toISOString().slice(0,10);
-  const w=ks.slice(-7).reduce((a,k)=>a+S.days[k],0);
-  $('#statsBox').innerHTML='<p style="margin:4px 0">إجمالي الزيارات: <b>'+S.total+'</b></p><p style="margin:4px 0">اليوم: <b>'+(S.days[today]||0)+'</b></p><p style="margin:4px 0">آخر 7 أيام مسجلة: <b>'+w+'</b></p>'+(ks.length?'<p class="mut" style="margin:4px 0">أول تسجيل: '+ks[0]+'</p>':'')}
-let editId=null;
-function renderManaged(){const box=$('#managedList');box.innerHTML=D.items.length?D.items.map(x=>'<div class="card" style="margin:8px 0"><b>'+esc(x.title)+'</b> <span class="mut">('+TYPES[x.type]+')</span><div class="row"><button class="btn alt" type="button" data-act="edit" data-id="'+x.id+'">تعديل</button><button class="btn alt" type="button" data-act="del" data-id="'+x.id+'">حذف</button></div></div>').join(''):'<p class="mut">لا يوجد محتوى مضاف بعد.</p>'}
-function renderSec(){const links=[...document.querySelectorAll('#bottomNav a,#moreBar a')].filter(a=>!['#admin','#extra','#more'].includes(a.getAttribute('href')));
-  const seen=new Set();const uniq=links.filter(a=>{const v=a.getAttribute('href');if(seen.has(v))return false;seen.add(v);return true});
-  $('#secToggles').innerHTML=uniq.map(a=>{const v=a.getAttribute('href').slice(1);return '<label style="display:inline-block;margin:4px 12px 4px 0"><input type="checkbox" data-v="'+v+'" '+(D.hidden.includes(v)?'':'checked')+'> '+esc(a.textContent.trim())+'</label>'}).join('');
-  $('#alertToggle').checked=D.alert!==false}
-function fill(){$('#siteNameEdit').value=D.site.name||$('#siteName').textContent;$('#siteDescEdit').value=D.site.desc||'';renderManaged();renderSec();renderStats()}
-window.onAdminOpen=fill;
-$('#saveSite').onclick=()=>{D.site.name=$('#siteNameEdit').value.trim().slice(0,60);D.site.desc=$('#siteDescEdit').value.trim().slice(0,300);save();apply();alert('تم الحفظ')};
-$('#addContent').onclick=()=>{const t=$('#contentTitle').value.trim(),b=$('#contentBody').value.trim(),u=$('#contentUrl').value.trim(),ty=$('#contentType').value;
-  if(!t){alert('اكتب العنوان');return}if(!okUrl(u)){alert('الرابط يجب أن يبدأ بـ https://');return}if(!TYPES[ty])return;
-  if(editId){const x=D.items.find(i=>i.id===editId);if(x){x.type=ty;x.title=t.slice(0,150);x.body=b.slice(0,3000);x.url=u}editId=null;$('#addContent').textContent='إضافة'}
-  else D.items.push({id:Date.now().toString(36),type:ty,title:t.slice(0,150),body:b.slice(0,3000),url:u});
-  save();['contentTitle','contentBody','contentUrl'].forEach(i=>$('#'+i).value='');renderManaged();apply()};
-$('#managedList').onclick=e=>{const b=e.target.closest('button[data-act]');if(!b)return;const x=D.items.find(i=>i.id===b.dataset.id);if(!x)return;
-  if(b.dataset.act==='del'){if(!confirm('حذف «'+x.title+'»؟'))return;D.items=D.items.filter(i=>i!==x);save();renderManaged();apply()}
-  else{editId=x.id;$('#contentType').value=x.type;$('#contentTitle').value=x.title;$('#contentBody').value=x.body||'';$('#contentUrl').value=x.url||'';$('#addContent').textContent='حفظ التعديل';$('#contentTitle').focus()}};
-$('#saveSec').onclick=()=>{D.hidden=[...document.querySelectorAll('#secToggles input')].filter(i=>!i.checked).map(i=>i.dataset.v);D.alert=$('#alertToggle').checked;save();apply();alert('تم الحفظ')};
-$('#resetStats').onclick=()=>{if(!confirm('تصفير الإحصاءات؟'))return;S={total:0,days:{}};try{localStorage.setItem(KS,JSON.stringify(S))}catch(e){}renderStats()};
-$('#adminExit').onclick=()=>{$('#adminArea').hidden=true;$('#adminLogin').hidden=false};
-$('#exportAdmin').onclick=()=>{const blob=new Blob([JSON.stringify({site:D.site,items:D.items,hidden:D.hidden,alert:D.alert},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='noor-al-iman-backup.json';document.body.appendChild(a);a.click();a.remove()};
-$('#importAdmin').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||!Array.isArray(j.items))throw 0;
-  D={site:{name:String((j.site||{}).name||'').slice(0,60),desc:String((j.site||{}).desc||'').slice(0,300)},alert:j.alert!==false,hidden:(Array.isArray(j.hidden)?j.hidden:[]).filter(v=>typeof v==='string').slice(0,30),
-  items:j.items.filter(x=>x&&TYPES[x.type]&&x.title&&okUrl(x.url||'')).slice(0,500).map(x=>({id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5)),type:x.type,title:String(x.title).slice(0,150),body:String(x.body||'').slice(0,3000),url:String(x.url||'')}))};
-  save();apply();fill();alert('تم الاستيراد')}catch(err){alert('ملف غير صالح')}};r.readAsText(f)};
-apply();
-})();
-
-/* دخول لوحة التحكم بنفس كلمة المرور الأصلية (SHA-256) */
-(function(){const H='e4b3f89137c5469315ad177a4a9a1652416d4cc7a15a52f7e51a100ccf7eebbd',S='noor-al-iman:';
-  const norm=v=>v.normalize('NFKC').replace(/\s+/g,'').replace(/\u0649/g,'\u064a');
-  async function hx(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(S+norm(t)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-  let tries=0,lock=0;
-  $('#adminEnter').onclick=async()=>{const m=$('#adminMsg');if(Date.now()<lock){m.textContent='انتظر قليلًا ثم أعد المحاولة.';return}
-    if(!(window.crypto&&crypto.subtle)){m.textContent='هذا المتصفح لا يدعم التحقق الآمن.';return}
-    if((await hx($('#adminPass').value))===H){tries=0;$('#adminLogin').hidden=true;$('#adminArea').hidden=false;if(window.onAdminOpen)onAdminOpen();$('#adminPass').value='';m.textContent=''}
-    else{tries++;m.textContent='كلمة المرور غير صحيحة.';if(tries>=5){lock=Date.now()+30000;tries=0}}};
-  $('#adminPass').onkeydown=e=>{if(e.key==='Enter')$('#adminEnter').click()};
-  addEventListener('hashchange',()=>{if(location.hash!=='#admin'){$('#adminArea').hidden=true;$('#adminLogin').hidden=false}})})();
-
-/* علامة ثابتة: من إعداد مروان قاسمي */
-(function(){const TXT='من إعداد مروان قاسمي',CSS='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 64px);z-index:18;pointer-events:none;user-select:none;background:var(--card);color:var(--pri);border:1px solid var(--acc);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700;opacity:.92;white-space:nowrap';
- function fix(){let e=document.getElementById('credit');if(e&&e.textContent===TXT&&e.getAttribute('style')===CSS)return;if(e)e.remove();e=document.createElement('div');e.id='credit';e.setAttribute('style',CSS);e.textContent=TXT;document.body.appendChild(e);}
- fix();setInterval(fix,2000);})();
-
-renderA();route();
-</script>
-</body>
-</html>
+const TYPES={b
