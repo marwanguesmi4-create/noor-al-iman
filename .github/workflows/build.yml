@@ -1,0 +1,32 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: |
+          mkdir www
+          cp index.html native.js www/
+          python3 -c "p='www/index.html';s=open(p).read();i=s.rfind('</body>');open(p,'w').write(s[:i]+'<script src=\"native.js\"></script>'+s[i:])"
+          npm init -y
+          npm i @capacitor/core@8 @capacitor/android@8 @capacitor/local-notifications@8
+          npm i -D @capacitor/cli@8
+          npx cap init "نور الإيمان" dz.nooraliman.app --web-dir www
+          npx cap add android
+          M=android/app/src/main/AndroidManifest.xml
+          for P in POST_NOTIFICATIONS SCHEDULE_EXACT_ALARM ACCESS_COARSE_LOCATION ACCESS_FINE_LOCATION; do
+            sed -i "s|<application|<uses-permission android:name=\"android.permission.$P\"/>\n    <application|" $M
+          done
+          mkdir -p android/app/src/main/res/raw
+          curl -fL https://cdn.aladhan.com/audio/adhans/a9.mp3 -o android/app/src/main/res/raw/adhan.mp3
+          npx cap sync
+          cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noor-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
